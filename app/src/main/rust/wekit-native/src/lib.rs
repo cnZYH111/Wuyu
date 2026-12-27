@@ -6,20 +6,10 @@ mod audio_utils;
 mod crash_handler;
 mod crash_triggerer;
 mod logging;
-mod nuke_client;
-mod nuke_crypto;
 mod telegram_sticker;
 mod utils;
 
-use std::{
-    ffi::CString,
-    fs::File,
-    io::Read,
-    panic::{AssertUnwindSafe, catch_unwind},
-    time::{SystemTime, UNIX_EPOCH},
-};
-
-use crash_handler::{install_crash_handler, uninstall_crash_handler};
+use std::ffi::CString;
 use crash_triggerer::trigger_test_crash;
 
 use jni::sys::{
