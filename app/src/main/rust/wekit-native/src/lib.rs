@@ -10,6 +10,7 @@ mod telegram_sticker;
 mod utils;
 
 use std::ffi::CString;
+use crash_handler::{install_crash_handler, uninstall_crash_handler};
 use crash_triggerer::trigger_test_crash;
 
 use jni::sys::{
