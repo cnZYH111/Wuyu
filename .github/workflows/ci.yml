@@ -91,7 +91,8 @@ jobs:
 
       - name: Install system dependencies
         run: |
-          sudo apt install -y gcc-multilib
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-multilib
 
       - name: Build native library
         run: |
@@ -165,7 +166,7 @@ jobs:
 
   build_zygisk:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: ${{ needs.build.result == 'success' }}
     steps:
       - name: Checkout
@@ -216,7 +217,7 @@ jobs:
 
   release-ci:
     needs: [build, build_zygisk]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: ${{ always() && needs.build.result == 'success' && github.ref == 'refs/heads/master' }}
     permissions:
       contents: write
@@ -286,7 +287,7 @@ jobs:
 
   upload-telegram:
     needs: [build, build_zygisk]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: ${{ always() && needs.build.result == 'success' && github.ref == 'refs/heads/master' }}
     services:
       telegram-bot-api:
