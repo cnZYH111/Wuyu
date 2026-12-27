@@ -265,7 +265,15 @@ object WeSettingsInjector : ApiFeature(), IResolveDex, WeChatInputBarApi.IInputB
             val context = thisObject as SettingsUI
 
             try {
-                val prefInstance = IconPreference(context)
+                val prefInstance = try {
+    IconPreference::class.java.getConstructor(
+        Context::class.java,
+        android.util.AttributeSet::class.java
+    ).newInstance(context, null) as IconPreference
+} catch (_: NoSuchMethodException) {
+    IconPreference::class.java.getConstructor(Context::class.java)
+        .newInstance(context) as IconPreference
+}
 
                 methodSetKey.method.invoke(prefInstance, PREFS_KEY)
                 methodSetTitle.method.invoke(prefInstance, PREFS_TITLE)
